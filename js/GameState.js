@@ -1,21 +1,28 @@
-// classes
-class Driver {
-    firstName = null;
-    lastName = null;
-    energy = 100;
-    member = null;
-    isLowEnergy = this.energy < 50 ? true : false;
-    isSick =  this.energy < 25 ? true : false;
-    
-    constructor(firstName, lastName, member) {
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.member = member;
-    }
+export let gameState = null;
 
-    restore() {
-        this.energy = 100;
+// In-Game Functions
+export async function startNewGame(getInput) {
+    gameState = createGameState();
+
+    const members = ["dad", "mom", "daughter", "son"];
+    let question;
+    // create drivers
+    for (let i = 0; i < 4; i++) {
+        question = `What is the ${members[i]}'s first name?`;
+        let firstName = await getInput(question);
+        question = `What is the ${members[i]}'s last name?`;
+        let lastName = await getInput(question);
+        gameState.drivers[i] = new Driver(firstName, lastName, members[i]);
+        console.log(gameState.drivers[i].fullName)
     }
+}
+
+export function nextTurn() {
+
+}
+
+export function endGame() {
+    console.log("Game over");
 }
 
 // helper functions
@@ -49,18 +56,25 @@ function createGameState() {
     }
 }
 
-// In-Game Functions
-function startNewGame() {
-    gameState = createGameState();
+// classes
+class Driver {
+    firstName = null;
+    lastName = null;
+    fullName = null;
+    energy = 100;
+    member = null;
+    isLowEnergy = this.energy < 50 ? true : false;
+    isSick =  this.energy < 25 ? true : false;
+    
+    constructor(firstName, lastName, member) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.fullName = firstName + " " + lastName;
+        this.member = member;
+    }
 
-    members = ["dad", "mom", "daughter", "son"];
-    // create drivers
-    for (let i = 0; i < 4; i++) {
-        firstName =
-        lastName =
-        gameState.drivers[i] = new Driver(firstName, lastName, members[i]);
+    restore() {
+        this.energy = 100;
     }
 }
-
-
 
